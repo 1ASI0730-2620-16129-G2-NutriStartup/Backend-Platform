@@ -1,4 +1,14 @@
 using System.Net.Mime;
+using BackendPlatform.API.Iam.Application.CommandServices;
+using BackendPlatform.API.Iam.Application.Internal.CommandServices;
+using BackendPlatform.API.Iam.Application.Internal.OutboundServices;
+using BackendPlatform.API.Iam.Application.Internal.QueryServices;
+using BackendPlatform.API.Iam.Application.QueryServices;
+using BackendPlatform.API.Iam.Domain.Repositories;
+using BackendPlatform.API.Iam.Infrastructure.Hashing.BCrypt.Services;
+using BackendPlatform.API.Iam.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
+using BackendPlatform.API.Iam.Infrastructure.Tokens.Jwt.Configuration;
+using BackendPlatform.API.Iam.Infrastructure.Tokens.Jwt.Services;
 using BackendPlatform.API.Nutrition.Application.CommandServices;
 using BackendPlatform.API.Nutrition.Application.Internal.CommandServices;
 using BackendPlatform.API.Nutrition.Application.Internal.QueryServices;
@@ -107,6 +117,17 @@ builder.Services.AddDbContext<AppDbContext>((serviceProvider, options) =>
 });
 
 // Configure Dependency Injection
+
+// IAM
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+
+builder.Services.AddScoped<IUserCommandService, UserCommandService>();
+builder.Services.AddScoped<IUserQueryService, UserQueryService>();
+
+builder.Services.AddScoped<IHashingService, HashingService>();
+builder.Services.AddScoped<ITokenService, TokenService>();
+
+builder.Services.Configure<TokenSettings>(builder.Configuration.GetSection("TokenSettings"));
 
 // Progress Monitoring
 builder.Services.AddScoped<IProgressEntryCommandService, ProgressEntryCommandService>();
