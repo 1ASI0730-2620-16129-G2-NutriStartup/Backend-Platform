@@ -7,6 +7,7 @@ using BackendPlatform.API.Iam.Application.QueryServices;
 using BackendPlatform.API.Iam.Domain.Repositories;
 using BackendPlatform.API.Iam.Infrastructure.Hashing.BCrypt.Services;
 using BackendPlatform.API.Iam.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
+using BackendPlatform.API.Iam.Infrastructure.Pipeline.Middleware.Extensions;
 using BackendPlatform.API.Iam.Infrastructure.Tokens.Jwt.Configuration;
 using BackendPlatform.API.Iam.Infrastructure.Tokens.Jwt.Services;
 using BackendPlatform.API.Nutrition.Application.CommandServices;
@@ -227,6 +228,9 @@ app.UseRequestLocalization(localizationOptions);
 app.UseHttpsRedirection();
 
 //app.UseAuthorization();
+
+app.UseRouting();
+app.UseRequestAuthorization();
 
 // OpenAPI and Scalar are kept available in all environments to preserve the existing API explorer behavior.
 app.MapOpenApi();
