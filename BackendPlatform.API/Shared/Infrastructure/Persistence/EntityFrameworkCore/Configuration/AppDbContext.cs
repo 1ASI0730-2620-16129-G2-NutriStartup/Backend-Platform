@@ -1,4 +1,5 @@
-﻿using BackendPlatform.API.Nutrition.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
+﻿using BackendPlatform.API.Iam.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
+using BackendPlatform.API.Nutrition.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 using BackendPlatform.API.ProgressMonitoring.Infrastructure.Persistence.EFC.Configuration.Extensions;
 using BackendPlatform.API.Shared.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 using BackendPlatform.API.Shared.Infrastructure.Persistence.EntityFrameworkCore.Interceptors;
@@ -24,6 +25,9 @@ public class AppDbContext(DbContextOptions options) : DbContext(options)
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+        
+        // IAM
+        builder.ApplyIamConfiguration();
         
         //Nutrition BC
         builder.ApplyNutritionConfiguration();

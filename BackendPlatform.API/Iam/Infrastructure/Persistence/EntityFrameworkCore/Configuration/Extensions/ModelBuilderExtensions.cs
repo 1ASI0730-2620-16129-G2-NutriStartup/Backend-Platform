@@ -11,12 +11,14 @@ public static class ModelBuilderExtensions
     {
         // IAM Context
 
+        builder.Entity<User>().ToTable("users");
         builder.Entity<User>().HasKey(u => u.Id);
         builder.Entity<User>().Property(u => u.Id)
             .HasConversion(new StronglyTypedIdConverter<UserId, int>(id => id.Value, value => new UserId(value)))
             .IsRequired()
             .ValueGeneratedOnAdd();
         builder.Entity<User>().Property(u => u.Username).IsRequired();
+        builder.Entity<User>().HasIndex(u => u.Username).IsUnique();
         builder.Entity<User>().Property(u => u.PasswordHash).IsRequired();
     }
 }
