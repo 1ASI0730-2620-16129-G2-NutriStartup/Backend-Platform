@@ -145,6 +145,12 @@ var app = builder.Build();
 
 await using (var scope = app.Services.CreateAsyncScope())
 {
+    var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await context.Database.MigrateAsync();
+}
+
+await using (var scope = app.Services.CreateAsyncScope())
+{
     var nutritionPlanCommandService =
         scope.ServiceProvider.GetRequiredService<INutritionPlanCommandService>();
 
@@ -183,13 +189,6 @@ await using (var scope = app.Services.CreateAsyncScope())
     if (!result.IsSuccess)
         throw new InvalidOperationException(
             $"The Food Recommendations could not be loaded.: {result.Message}");
-}
-
-using (var scope = app.Services.CreateScope())
-{
-    var services = scope.ServiceProvider;
-    var context = services.GetRequiredService<AppDbContext>();
-    context.Database.Migrate();
 }
 
 // Configure the HTTP request pipeline.
