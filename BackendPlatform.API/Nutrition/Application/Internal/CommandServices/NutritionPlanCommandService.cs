@@ -31,16 +31,16 @@ public class NutritionPlanCommandService(INutritionPlanRepository nutritionPlanR
                     Name: "Plan de Pérdida de Peso",
                     Description: "Plan equilibrado orientado a reducir grasa corporal de manera progresiva.",
                     Objective: "Pérdida de peso",
-                    StartDate: "01/10/2026",
-                    EndDate: "31/12/2026",
+                    StartDate: "2026-10-01",
+                    EndDate: "2026-12-31",
                     Status: NutritionPlanStatus.Active
                 ),
                 (
                     Name: "Plan de Ganancia Muscular",
                     Description: "Plan con mayor aporte energético y proteico para favorecer el desarrollo muscular.",
                     Objective: "Ganancia muscular",
-                    StartDate: "01/10/2026",
-                    EndDate: "31/01/2027",
+                    StartDate: "2026-10-01",
+                    EndDate: "2027-01-31",
                     Status: NutritionPlanStatus.Active
                 )
                 ,
@@ -48,8 +48,8 @@ public class NutritionPlanCommandService(INutritionPlanRepository nutritionPlanR
                     Name: "Plan de Alimentación Saludable",
                     Description: "Plan variado basado en alimentos naturales y una distribución equilibrada de nutrientes.",
                     Objective: "Mantener una alimentación saludable",
-                    StartDate: "01/10/2026",
-                    EndDate: "31/12/2026",
+                    StartDate: "2026-10-01",
+                    EndDate: "2026-12-31",
                     Status: NutritionPlanStatus.Inactive
                 )
             };
