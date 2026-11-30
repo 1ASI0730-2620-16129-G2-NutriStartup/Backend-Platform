@@ -16,14 +16,19 @@ namespace BackendPlatform.API.Iam.Domain.Model.Aggregates;
  */
 public partial class User : AggregateRoot
 {
-    public User() : this(string.Empty, string.Empty)
+    public User() : this(string.Empty, string.Empty, "nutritionist")
+    {
+    }
+    
+    public User(string username, string passwordHash) : this(username, passwordHash, "nutritionist")
     {
     }
 
-    public User(string username, string passwordHash)
+    public User(string username, string passwordHash, string role)
     {
         Username = username;
         PasswordHash = passwordHash;
+        Role = NormalizeRole(role);
 
         if (!string.IsNullOrWhiteSpace(username))
         {
@@ -33,6 +38,7 @@ public partial class User : AggregateRoot
 
     public UserId Id { get; }
     public string Username { get; private set; }
+    public string Role { get; private set; }
 
     [JsonIgnore] public string PasswordHash { get; private set; }
 
@@ -62,5 +68,23 @@ public partial class User : AggregateRoot
         ArgumentException.ThrowIfNullOrWhiteSpace(passwordHash);
         PasswordHash = passwordHash;
         return this;
+    }
+    
+    public User UpdateRole(string role)
+    {
+        Role = NormalizeRole(role);
+        return this;
+    }
+    
+    private static string NormalizeRole(string role)
+    {
+        var normalized = (role ?? string.Empty).Trim().ToLowerInvariant();
+
+        if (normalized != "patient" && normalized != "nutritionist")
+        {
+            throw new ArgumentException("Role must be 'patient' or 'nutritionist'", nameof(role));
+        }
+        
+        return normalized;
     }
 }
