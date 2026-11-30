@@ -45,6 +45,15 @@ var builder = WebApplication.CreateBuilder(args);
 // Configure Lower Case URLs
 builder.Services.AddRouting(options => options.LowercaseUrls = true);
 
+// Add CORS Policy
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAllPolicy",
+        policy => policy.AllowAnyOrigin()
+            .AllowAnyMethod()
+            .AllowAnyHeader());
+});
+
 // Localization Configuration
 builder.Services.AddLocalization();
 
@@ -230,7 +239,12 @@ app.UseHttpsRedirection();
 //app.UseAuthorization();
 
 app.UseRouting();
+
+// Apply CORS Policy
+app.UseCors("AllowAllPolicy");
+
 app.UseRequestAuthorization();
+
 
 // OpenAPI and Scalar are kept available in all environments to preserve the existing API explorer behavior.
 app.MapOpenApi();
