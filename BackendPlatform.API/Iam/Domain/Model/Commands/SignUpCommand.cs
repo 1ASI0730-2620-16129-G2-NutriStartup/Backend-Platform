@@ -8,4 +8,4 @@ namespace BackendPlatform.API.Iam.Domain.Model.Commands;
  *     This command object includes the username and password to sign up
  * </remarks>
  */
-public record SignUpCommand(string Username, string Password);
+public record SignUpCommand(string Username, string Password, string Role);

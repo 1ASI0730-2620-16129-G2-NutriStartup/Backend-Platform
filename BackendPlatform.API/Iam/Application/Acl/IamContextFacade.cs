@@ -9,9 +9,9 @@ namespace BackendPlatform.API.Iam.Application.Acl;
 public class IamContextFacade(IUserCommandService userCommandService, IUserQueryService userQueryService)
     : IIamContextFacade
 {
-    public async Task<int> CreateUser(string username, string password, CancellationToken cancellationToken)
+    public async Task<int> CreateUser(string username, string password, string role, CancellationToken cancellationToken)
     {
-        var signUpCommand = new SignUpCommand(username, password);
+        var signUpCommand = new SignUpCommand(username, password, role);
         var signUpResult = await userCommandService.Handle(signUpCommand, cancellationToken);
         if (signUpResult.IsFailure) return 0;
         var getUserByUsernameQuery = new GetUserByUsernameQuery(username);

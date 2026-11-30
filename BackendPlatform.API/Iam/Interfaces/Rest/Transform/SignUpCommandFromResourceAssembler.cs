@@ -23,8 +23,10 @@ public static class SignUpCommandFromResourceAssembler
     public static SignUpCommand ToCommandFromResource(SignUpResource resource)
     {
         if (resource == null)
-            throw new ArgumentNullException(nameof(resource),
-                "SignUpResource cannot be null when converting to command.");
-        return new SignUpCommand(resource.Username, resource.Password);
+            throw new ArgumentNullException(nameof(resource), "SignUpResource cannot be null when converting to command.");
+        
+        var role = string.IsNullOrWhiteSpace(resource.Role) ? "nutritionist" : resource.Role;
+        
+        return new SignUpCommand(resource.Username, resource.Password, role);
     }
 }
