@@ -7,6 +7,7 @@ using BackendPlatform.API.Iam.Application.QueryServices;
 using BackendPlatform.API.Iam.Domain.Repositories;
 using BackendPlatform.API.Iam.Infrastructure.Hashing.BCrypt.Services;
 using BackendPlatform.API.Iam.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
+using BackendPlatform.API.Iam.Infrastructure.Persistence.EntityFrameworkCore.Seeders;
 using BackendPlatform.API.Iam.Infrastructure.Pipeline.Middleware.Extensions;
 using BackendPlatform.API.Iam.Infrastructure.Tokens.Jwt.Configuration;
 using BackendPlatform.API.Iam.Infrastructure.Tokens.Jwt.Services;
@@ -34,6 +35,7 @@ using BackendPlatform.API.ProgressMonitoring.Application.Internal.QueryServices;
 using BackendPlatform.API.ProgressMonitoring.Domain.Repositories;
 using BackendPlatform.API.ProgressMonitoring.Domain.Services;
 using BackendPlatform.API.ProgressMonitoring.Infrastructure.Persistence.EFC.Repositories;
+using BackendPlatform.API.UserProfileManagement.Infrastructure.Persistence.EntityFrameworkCore.Seeders;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Infrastructure;
@@ -137,6 +139,8 @@ builder.Services.AddScoped<IUserQueryService, UserQueryService>();
 builder.Services.AddScoped<IHashingService, HashingService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
 
+builder.Services.AddScoped<IamSeeder>();
+
 builder.Services.Configure<TokenSettings>(builder.Configuration.GetSection("TokenSettings"));
 
 // Progress Monitoring
@@ -172,12 +176,27 @@ builder.Services.AddScoped<INutritionistProfileCommandService, NutritionistProfi
 builder.Services.AddScoped<IPatientProfileQueryService, PatientProfileQueryService>();
 builder.Services.AddScoped<INutritionistProfileQueryService, NutritionistProfileQueryService>();
 
+builder.Services.AddScoped<UserProfileManagementSeeder>();
+
 var app = builder.Build();
 
 await using (var scope = app.Services.CreateAsyncScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     await context.Database.MigrateAsync();
+}
+
+if (app.Environment.IsDevelopment())
+{
+    await using var seedScope = app.Services.CreateAsyncScope();
+
+    var iamSeeder = seedScope.ServiceProvider.GetRequiredService<IamSeeder>();
+
+    var userIds = await iamSeeder.SeedAsync(CancellationToken.None);
+
+    var userProfileManagementSeeder = seedScope.ServiceProvider.GetRequiredService<UserProfileManagementSeeder>();
+
+    await userProfileManagementSeeder.SeedAsync(userIds.PatientUserId, userIds.NutritionistUserId, CancellationToken.None);
 }
 
 await using (var scope = app.Services.CreateAsyncScope())
