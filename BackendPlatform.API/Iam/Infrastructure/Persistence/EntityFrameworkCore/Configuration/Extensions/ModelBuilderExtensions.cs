@@ -20,6 +20,6 @@ public static class ModelBuilderExtensions
         builder.Entity<User>().Property(u => u.Username).IsRequired();
         builder.Entity<User>().HasIndex(u => u.Username).IsUnique();
         builder.Entity<User>().Property(u => u.PasswordHash).IsRequired();
-        builder.Entity<User>().Property(u => u.Role).IsRequired().HasDefaultValue("nutritionist");
+        builder.Entity<User>().Property(u => u.Role).HasColumnType("varchar(20)").HasMaxLength(20).IsRequired().HasDefaultValue("nutritionist");
     }
 }

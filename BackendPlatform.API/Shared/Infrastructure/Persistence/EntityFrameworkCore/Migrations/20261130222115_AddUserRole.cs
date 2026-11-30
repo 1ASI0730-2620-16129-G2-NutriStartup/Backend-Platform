@@ -13,7 +13,8 @@ namespace BackendPlatform.API.Shared.Infrastructure.Persistence.EntityFrameworkC
             migrationBuilder.AddColumn<string>(
                 name: "role",
                 table: "users",
-                type: "longtext",
+                type: "varchar(20)",
+                maxLength: 20,
                 nullable: false,
                 defaultValue: "nutritionist");
         }

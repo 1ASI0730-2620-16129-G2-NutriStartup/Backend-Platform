@@ -41,7 +41,8 @@ namespace BackendPlatform.API.Shared.Infrastructure.Persistence.EntityFrameworkC
                     b.Property<string>("Role")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("longtext")
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)")
                         .HasDefaultValue("nutritionist")
                         .HasColumnName("role");
 
