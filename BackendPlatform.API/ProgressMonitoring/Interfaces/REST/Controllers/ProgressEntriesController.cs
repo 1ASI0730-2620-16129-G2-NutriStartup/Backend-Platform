@@ -25,6 +25,8 @@ public class ProgressEntriesController(
     ///     Registers a new progress entry (weight and optional measurements) for a user.
     /// </summary>
     [HttpPost]
+    [ProducesResponseType(typeof(ProgressEntryResource), 201)]
+    [ProducesResponseType(400)]
     public async Task<IActionResult> CreateProgressEntry([FromBody] CreateProgressEntryResource resource)
     {
         try
@@ -42,15 +44,22 @@ public class ProgressEntriesController(
             return BadRequest(new { message = ex.Message });
         }
     }
+    
 
     /// <summary>
     ///     Gets a progress entry by its id.
     /// </summary>
     [HttpGet("{id:int}")]
+    [ProducesResponseType(typeof(ProgressEntryResource), 200)]
+    [ProducesResponseType(400)]
+    [ProducesResponseType(404)]
     public async Task<IActionResult> GetProgressEntryById(int id)
     {
+        if (id <= 0)
+            return BadRequest(new { message = "Invalid progress entry ID." });
         var progressEntry = await progressEntryQueryService.Handle(new GetProgressEntryByIdQuery(id));
-        if (progressEntry is null) return NotFound();
+        if (progressEntry is null)
+            return NotFound(new { message = "Progress entry not found." });
 
         return Ok(ProgressEntryResourceFromEntityAssembler.ToResourceFromEntity(progressEntry));
     }
@@ -59,10 +68,16 @@ public class ProgressEntriesController(
     ///     Gets every progress entry of a user, oldest first.
     /// </summary>
     [HttpGet]
+    [ProducesResponseType(typeof(List<ProgressEntryResource>), 200)]
+    [ProducesResponseType(400)]
     public async Task<IActionResult> GetAllProgressEntriesByUserId([FromQuery] int userId)
     {
+        if (userId <= 0)
+            return BadRequest(new { message = "Invalid user ID." });
         var progressEntries = await progressEntryQueryService.Handle(new GetAllProgressEntriesByUserIdQuery(userId));
-        var resources = progressEntries.Select(ProgressEntryResourceFromEntityAssembler.ToResourceFromEntity);
+        var resources = progressEntries
+            .Select(ProgressEntryResourceFromEntityAssembler.ToResourceFromEntity)
+            .ToList();
         return Ok(resources);
     }
 
@@ -70,10 +85,16 @@ public class ProgressEntriesController(
     ///     Gets the overall evolution of a user: start, current, lowest and highest weight, and total change.
     /// </summary>
     [HttpGet("summary")]
+    [ProducesResponseType(200)]
+    [ProducesResponseType(400)]
+    [ProducesResponseType(404)]
     public async Task<IActionResult> GetProgressSummaryByUserId([FromQuery] int userId)
     {
+        if (userId <= 0)
+            return BadRequest(new { message = "Invalid user ID." });
         var summary = await progressEntryQueryService.Handle(new GetProgressSummaryByUserIdQuery(userId));
-        if (summary is null) return NotFound();
+        if (summary is null)
+            return NotFound(new { message = "No progress summary available for this user." });
 
         return Ok(ProgressSummaryResourceFromValueObjectAssembler.ToResourceFromValueObject(summary));
     }
@@ -82,8 +103,13 @@ public class ProgressEntriesController(
     ///     Updates the date, measurements and notes of a progress entry.
     /// </summary>
     [HttpPut("{id:int}")]
+    [ProducesResponseType(typeof(ProgressEntryResource), 200)]
+    [ProducesResponseType(400)]
+    [ProducesResponseType(404)]
     public async Task<IActionResult> UpdateProgressEntry(int id, [FromBody] UpdateProgressEntryResource resource)
     {
+        if (id <= 0)
+            return BadRequest(new { message = "Invalid progress entry ID." });
         try
         {
             var command = UpdateProgressEntryCommandFromResourceAssembler.ToCommandFromResource(id, resource);
@@ -94,7 +120,7 @@ public class ProgressEntriesController(
         }
         catch (KeyNotFoundException)
         {
-            return NotFound();
+            return NotFound(new { message = "Progress entry not found." });
         }
         catch (ArgumentException ex)
         {
@@ -106,8 +132,13 @@ public class ProgressEntriesController(
     ///     Deletes a progress entry.
     /// </summary>
     [HttpDelete("{id:int}")]
+    [ProducesResponseType(204)]
+    [ProducesResponseType(400)]
+    [ProducesResponseType(404)]
     public async Task<IActionResult> DeleteProgressEntry(int id)
     {
+        if (id <= 0)
+            return BadRequest(new { message = "Invalid progress entry ID." });
         try
         {
             await progressEntryCommandService.Handle(new DeleteProgressEntryCommand(id));
@@ -115,7 +146,7 @@ public class ProgressEntriesController(
         }
         catch (KeyNotFoundException)
         {
-            return NotFound();
+            return NotFound(new { message = "Progress entry not found." });
         }
     }
 }
