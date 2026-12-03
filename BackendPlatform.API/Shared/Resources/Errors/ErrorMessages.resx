@@ -1,0 +1,77 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+    <data name="GenericError" xml:space="preserve">
+    <value>An error occurred.</value>
+  </data>
+    <data name="OperationCancelled" xml:space="preserve">
+    <value>The operation was cancelled.</value>
+  </data>
+
+    <data name="NutritionError.NutritionPlanNotFound" xml:space="preserve">
+    <value>Nutrition Plan not found.</value>
+  </data>
+  <data name="NutritionError.MealPlanNotFound" xml:space="preserve">
+    <value>Meal Plan not found.</value>
+  </data>
+  <data name="NutritionError.FoodRecommendationNotFound" xml:space="preserve">
+    <value>Food Recommendation not found.</value>
+  </data>
+
+  <data name="NutritionError.OperationCancelled" xml:space="preserve">
+    <value>Nutrition operation was cancelled.</value>
+  </data>
+  <data name="NutritionError.DatabaseError" xml:space="preserve">
+    <value>A database error occurred during nutrition operation.</value>
+  </data>
+  <data name="NutritionError.InternalServerError" xml:space="preserve">
+    <value>An unexpected internal error occurred in Nutrition.</value>
+  </data>
+<data name="AppointmentManagementError.AvailabilityNotFound" xml:space="preserve">
+    <value>Availability not found.</value>
+  </data>
+    <data name="AppointmentManagementError.AvailabilityOverlap" xml:space="preserve">
+    <value>The nutritionist already has an availability that overlaps with this time slot.</value>
+  </data>
+    <data name="AppointmentManagementError.SlotNotAvailable" xml:space="preserve">
+    <value>The requested time slot is no longer available.</value>
+  </data>
+    <data name="AppointmentManagementError.AppointmentNotFound" xml:space="preserve">
+    <value>Appointment not found.</value>
+  </data>
+    <data name="AppointmentManagementError.ConsultationNotFound" xml:space="preserve">
+    <value>Consultation not found.</value>
+  </data>
+    <data name="AppointmentManagementError.ConsultationAlreadyRegistered" xml:space="preserve">
+    <value>A consultation has already been registered for this appointment.</value>
+  </data>
+    <data name="AppointmentManagementError.InvalidTimeSlot" xml:space="preserve">
+    <value>Invalid time slot: the end time must be later than the start time.</value>
+  </data>
+    <data name="AppointmentManagementError.InvalidAppointmentData" xml:space="preserve">
+    <value>Invalid appointment data provided.</value>
+  </data>
+    <data name="AppointmentManagementError.InvalidConsultationData" xml:space="preserve">
+    <value>Invalid consultation data provided.</value>
+  </data>
+    <data name="AppointmentManagementError.InvalidFollowUpDate" xml:space="preserve">
+    <value>The follow-up date must be later than the consultation date.</value>
+  </data>
+    <data name="AppointmentManagementError.DataAccessNotAuthorized" xml:space="preserve">
+    <value>The patient must authorize the nutritionist's access to their information.</value>
+  </data>
+    <data name="AppointmentManagementError.InvalidAppointmentStatus" xml:space="preserve">
+    <value>The operation is not allowed for the current status of the appointment.</value>
+  </data>
+    <data name="AppointmentManagementError.AppointmentCannotBeDeleted" xml:space="preserve">
+    <value>Only cancelled appointments can be deleted.</value>
+  </data>
+    <data name="AppointmentManagementError.OperationCancelled" xml:space="preserve">
+    <value>Appointment management operation was cancelled.</value>
+  </data>
+    <data name="AppointmentManagementError.DatabaseError" xml:space="preserve">
+    <value>A database error occurred during appointment management operation.</value>
+  </data>
+    <data name="AppointmentManagementError.InternalServerError" xml:space="preserve">
+    <value>An unexpected internal error occurred in Appointment Management.</value>
+  </data>
+</root>
