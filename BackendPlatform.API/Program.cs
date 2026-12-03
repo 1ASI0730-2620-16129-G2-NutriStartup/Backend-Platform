@@ -58,12 +58,7 @@ builder.Services.AddProblemDetails(options =>
     };
 });
 
-// Generate the OpenAPI document with ASP.NET Core's built-in support
-/*builder.Services.AddOpenApi(options =>
-{
-    options.AddOperationTransformer(LocalizedOpenApiAssembler.TransformOperationAsync);
-    options.AddSchemaTransformer(LocalizedOpenApiAssembler.TransformSchemaAsync);
-});*/
+builder.Services.AddOpenApi();
 
 // Add Database Connection
 
